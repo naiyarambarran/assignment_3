@@ -7,7 +7,7 @@ let growingDiv = document.getElementById("growingdiv");
 let cloudImg = document.getElementById("cloud-img");
 let seedImg = document.getElementById("seed-img");
 let stemspot = document.getElementById("stemspot");
-let soil = document.getElementById("soilbase");
+let soil = document.getElementById("soil");
 
 
 function changeDivSize(size) {
@@ -19,8 +19,6 @@ function changeDivSize(size) {
 function plantSeed() {
     if (stage !==1 || seedUnlocked) return; 
     seedUnlocked = false;
-    
-    setTimeout(growStep, 1000);
 }
 
 
