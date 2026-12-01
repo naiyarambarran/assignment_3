@@ -1,0 +1,21 @@
+body {
+    text-align: center; 
+    margin: 0;
+    padding: 12px;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: white;
+    align-items: center;
+    gap: 10px; 
+    transition: background-color 1.5s; 
+    justify-content: column;
+    display: flex;
+    color: #26422c;
+}
+
+h1 {
+    position: fixed; 
+    color: #38cb82;
+}
+
+
+
