@@ -9,7 +9,17 @@ let seedImg = document.getElementById("seed-img");
 let stemSpot = document.getElementById("stemSpot");
 let soil = document.getElementById("soil");
 let rootspot = document.getElementById("rootspot");
+
 let scrollword = document.getElementById("scrollword");
+
+ let growClicks = 0; 
+    let stemHeight = 100; 
+
+const canvas = document.getElementById("treeart");
+const ctx = canvas.getContext("2d");
+let growntriggered = false; 
+//make tree leave this size priro to mosuemove 
+let treeLeave = 235;
 
 
 function changeDivSize(size) {
@@ -22,6 +32,8 @@ function plantSeed() {
     if (stage !==1 || !seedUnlocked) return; 
     seedUnlocked = false;
     seedImg.draggable = false; 
+
+    growingDiv.removeChild(seedImg);
 
 //plant stem div 
 let firststem = document.createElement("div");
@@ -43,8 +55,8 @@ function growStep() {
     if (stage >=2) {
         secondsGrown++;
         let plantstem = document.getElementById("plantstem")
-        if (plantstem) {
-            plantstem.style.height = "100px";
+        if (plantstem && stage == 2) {
+            plantstem.style.height = "80px";
         }
 
         //display timer 
@@ -93,6 +105,83 @@ function growStep() {
             document.body.className = "stage3";
           }
         }})
+        
+
+        function drawTree(x, y, size) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            //sky 
+            ctx.fillStyle = "#9dcaeb";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            //ground 
+            ctx.fillStyle = "#4d3b2c"
+            ctx.fillRect(0, 712, canvas.width, 90);
+            //trunk of tree 
+            ctx.fillStyle = "#5c3a21";
+            ctx.fillRect(462, 460, 75, 250)
+            //leaves 
+            ctx.fillStyle = "#2e7d32";
+            ctx.beginPath();
+            ctx.arc(500, 380, size, 0, Math.PI *2);
+            ctx.fill();
+        }
+        //click word t add root div + change div colour/size for the plant 
+        scrollword.addEventListener("click", function () {
+            if (stage == 3) {
+                growClicks++;
+                stemHeight = 20;
+
+                let plantstem = document.getElementById("plantstem");
+                if (plantstem) {
+                    plantstem.style.height = "200px";
+                    plantstem.style.backgroundColor = "#5c3a21";
+                    plantstem.style.width = "20px";
+                }
+                  let extraroot = document.createElement("div");
+            extraroot.className = "root3";
+            rootspot.appendChild(extraroot);
+            stage = 4;
+            document.body.className = "stage4";
+            growingDiv.style.backgroundColor = "#9dcaeb";
+            growingDiv.style.width = "380px";
+            growingDiv.style.height = "380px";
+            scrollword.innerHTML = "Grow again?";
+            //trigger canvas to be displayed via clickign word again 
+            } else if (stage === 4 && scrollword.innerHTML == "Grow again?") {
+                stage = 5; document.body.removeChild(growingDiv);
+                document.body.className = "stage5";
+                canvas.className = "";
+                if (title) {
+                    title.innerHTML = "It doesn't matter the time, amount of stages, or form growth takes..."
+                } drawTree (300, 140, treeLeave);
+                canvas.style.display = "block";
+            }
+        })
+
+        //tree leave react to mouemove to trigger final stage 
+        let currentLeave = treeLeave;
+        canvas.addEventListener("mousemove", function (event) {
+            if (stage == 5) {
+                let rect = canvas.getBoundingClientRect();
+                let x = (event.clientX - rect.left) * (canvas.width / rect.width);
+                if (x > 250 && currentLeave < 300) {
+                    currentLeave = currentLeave + 2;
+                    if (currentLeave > 300) {
+                        currentLeave = 300;
+                    } }
+                    drawTree(x, 140, currentLeave);
+                    if (currentLeave >= 300 && !growntriggered) {
+                        growntriggered = true; 
+                        document.body.className = "stage5";
+                        if (title) {
+                            title.innerHTML = "Change is Growth.";
+                            title.style.fontSize = "50px";
+                        }
+                    }
+                }})
+
+        
+
+
     
 
 

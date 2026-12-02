@@ -27,7 +27,7 @@ h1 {
     padding: 14px;
     width: 140px;
     height: 180px;
-    transition: width 0.5s height 0.5s;
+    transition: width 1s, height 1s;
 }
 
 #growth-clock {
@@ -46,7 +46,7 @@ justify-content: center;
 }
 
 #stemSpot {
-    display:l flex;
+    display: flex;
     justify-content: center;
 }
 .smallstem {
@@ -89,16 +89,13 @@ justify-content: center;
     background-color: #b5d9ae;
 }
 
-#rootspot {
-display: none;
-}
 
 .rootgrown{
-display: flex;
 flex-direction: column;
 align-items: center;
 gap: 6px;
 margin-top: 10px;
+display: flex;
 }
 
 .root {
@@ -117,6 +114,21 @@ margin-top: 10px;
     background-color: #b5d9ae;
 }
 
+#scrollword {
+    cursor: pointer; 
+    font-weight: bold; 
+}
+
+.stage4 {
+background-color: #7eb576;
+}
+
+.root3 {
+    width: 10px;
+    height: 26px;
+    background-color: #7c5836;
+    border-radius: 4px; 
+}
 
 
 footer {
