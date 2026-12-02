@@ -59,9 +59,9 @@ justify-content: center;
 
 #cloud-img {
     position: fixed;
-    top: 10px;
-    right: 36px;
-    width: 72px;
+    top: 16px;
+    right: 15px;
+    width: 140px;
 }
 
 #soil {
