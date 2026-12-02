@@ -21,6 +21,9 @@ let growntriggered = false;
 //make tree leave this size priro to mosuemove 
 let treeLeave = 235;
 
+let radius = 15;
+let pulsestarted = false; 
+
 
 function changeDivSize(size) {
     growingDiv.style.width = size;
@@ -99,7 +102,7 @@ function growStep() {
      window.addEventListener("scroll", function () {
         if (stage >= 2 && window.scrollY > 50) {
           rootspot.className = "rootgrown";
-          rootspot.style.display = "block";
+          rootspot.style.display = "flex";
           if (stage === 2) {
             stage = 3;
             document.body.className = "stage3";
@@ -151,7 +154,7 @@ function growStep() {
                 document.body.className = "stage5";
                 canvas.className = "";
                 if (title) {
-                    title.innerHTML = "It doesn't matter the time, amount of stages, or form growth takes..."
+                    title.innerHTML = "No matter the time, changing stages or interactions along the way..."
                 } drawTree (300, 140, treeLeave);
                 canvas.style.display = "block";
             }
@@ -176,10 +179,42 @@ function growStep() {
                             title.innerHTML = "Change is Growth.";
                             title.style.fontSize = "50px";
                         }
+                    if (!pulsestarted) {
+                        pulsestarted = true;
+                        requestAnimationFrame(animate);
                     }
-                }})
+                    }}
+                })
+            
+                //callign the cnavas aniamtion  
+        function animate(timestamp) {
+            if (stage ==5 && growntriggered) {
+                drawTree(500, 140, currentLeave);
+                //anminate pulse so it 
+                radius = radius + Math.sin(timestamp * 0.05) * 2;
+                if (radius < 10) {
+                    radius = 10;
+                } if (radius > 24) {
+                    radius = 24;
+                }
+                ctx.fillStyle = "red";
+                //top fruit
+                ctx.beginPath();
+                ctx.arc(380, 295, radius, 0, Math.PI *2);
+                ctx.fill();
+                //bottom fruit 
+                 ctx.beginPath();
+                ctx.arc(625, 455, radius, 0, Math.PI *2);
+                ctx.fill();
+                requestAnimationFrame(animate);
+            }    }
 
-        
+            
+
+
+
+
+                
 
 
     
