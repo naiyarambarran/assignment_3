@@ -45,7 +45,7 @@ display: flex;
 justify-content: center; 
 }
 
-#stenSpot {
+#stemSpot {
     display:l flex;
     justify-content: center;
 }
@@ -54,7 +54,7 @@ justify-content: center;
     height: 26px;
     background-color: #3a8c50;
     border-radius: 4px 4px 0 0;
-    transition: height 05s;
+    transition: height 1s;
 }
 
 #cloud-img {
@@ -83,11 +83,41 @@ justify-content: center;
 }
 
 .stage2 {
-    height: 2400px;
-    justify-content: center;
+    height: 1200px;
+    justify-content: flex-start;
     padding-top: 40px;
     background-color: #b5d9ae;
 }
+
+#rootspot {
+display: none;
+}
+
+.rootgrown{
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+margin-top: 10px;
+}
+
+.root {
+    width: 6px;
+ height: 20px;
+    background-color: #7c5836;
+    border-radius: 4px;
+}
+
+
+
+.stage3 {
+    height: 1200px;
+    justify-content: flex-start; 
+    padding: 40px;
+    background-color: #b5d9ae;
+}
+
+
 
 footer {
     margin: 120px;

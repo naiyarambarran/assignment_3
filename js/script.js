@@ -8,6 +8,8 @@ let cloudImg = document.getElementById("cloud-img");
 let seedImg = document.getElementById("seed-img");
 let stemSpot = document.getElementById("stemSpot");
 let soil = document.getElementById("soil");
+let rootspot = document.getElementById("rootspot");
+let scrollword = document.getElementById("scrollword");
 
 
 function changeDivSize(size) {
@@ -61,7 +63,7 @@ function growStep() {
             seedUnlocked = true;
         }})
 
-        //dragstart, dragover, drop for seed is from the following adapted code:Modzilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
+        //dragstart, dragover, drop for seed is from:Modzilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
         seedImg.addEventListener("dragstart", function (event) {
             if (stage !==1 || !seedUnlocked) {
                 event.preventDefault();
@@ -80,6 +82,18 @@ function growStep() {
             soil.addEventListener("click", function () {
                 plantSeed();
             })
+
+            //reveal roots 
+     window.addEventListener("scroll", function () {
+        if (stage >= 2 && window.scrollY > 50) {
+          rootspot.className = "rootgrown";
+          rootspot.style.display = "block";
+          if (stage === 2) {
+            stage = 3;
+            document.body.className = "stage3";
+          }
+        }})
+    
 
 
 //References 
