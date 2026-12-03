@@ -51,7 +51,7 @@ changeDivSize("270px");
 stage = 2;
 document.body.className = "stage2";
 if (title) {
-    title.innerHTML = "Change waiting to root deeper below..."
+    title.innerHTML = "Every beginning roots from somwhere below..."
 }
 //W3Schools. (n.d.). js timers. https://www.w3schools.com/js/js_timers.asp. 
 setTimeout(growStep, 1000); }
@@ -110,7 +110,7 @@ function growStep() {
             stage = 3;
             document.body.className = "stage3";
             if (title) {
-                title.innerHTML = "Change is growing..."
+                title.innerHTML = "Not all growth occurs at eye level..."
             }
           }
         }})
@@ -162,6 +162,10 @@ function growStep() {
             growingDiv.style.backgroundColor = "#9dcaeb";
             growingDiv.style.width = "380px";
             growingDiv.style.height = "450px";
+
+            if (title) {
+                title.innerHTML = "Growth takes different shapes.."
+            }
             scrollword.innerHTML = "Grow again?";
             //trigger canvas to be displayed via clickign word again 
             } else if (stage === 4 && scrollword.innerHTML == "Grow again?") {
@@ -239,7 +243,7 @@ function growStep() {
 
 
 //References 
-// Expansive Music for Inspirational Moments by ViraMiller. https://freesound.org/s/748210/. License: Attribution 4.0
+// Expansive Music for Inspirational Moments by ViraMiller. https://freesound.org/s/748210/. License: Attribution 4.0 https://creativecommons.org/licenses/by/4.0/deed.en.
 //W3Schools. (n.d.). js timers. https://www.w3schools.com/js/js_timers.asp. 
 //Modzilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
 
