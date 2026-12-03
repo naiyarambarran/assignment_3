@@ -81,7 +81,7 @@ function growStep() {
             seedUnlocked = true;
         }})
 
-        //dragstart, dragover, drop for seed is from:Modzilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
+        //dragstart, dragover, drop for seed is from:Mozilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
         seedImg.addEventListener("dragstart", function (event) {
             if (stage !==1 || !seedUnlocked) {
                 event.preventDefault();
@@ -245,5 +245,5 @@ function growStep() {
 //References 
 // Expansive Music for Inspirational Moments by ViraMiller. https://freesound.org/s/748210/. License: Attribution 4.0 https://creativecommons.org/licenses/by/4.0/deed.en.
 //W3Schools. (n.d.). js timers. https://www.w3schools.com/js/js_timers.asp. 
-//Modzilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
+//Mozilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
 
