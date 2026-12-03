@@ -24,6 +24,9 @@ let treeLeave = 235;
 let radius = 15;
 let pulsestarted = false; 
 
+let player = document.getElementById("player");
+
+
 
 function changeDivSize(size) {
     growingDiv.style.width = size;
@@ -48,7 +51,7 @@ changeDivSize("270px");
 stage = 2;
 document.body.className = "stage2";
 if (title) {
-    title.innerHTML = "Change is ?"
+    title.innerHTML = "Change waiting to root deeper below..."
 }
 //W3Schools. (n.d.). js timers. https://www.w3schools.com/js/js_timers.asp. 
 setTimeout(growStep, 1000); }
@@ -106,9 +109,21 @@ function growStep() {
           if (stage === 2) {
             stage = 3;
             document.body.className = "stage3";
+            if (title) {
+                title.innerHTML = "Change is growing..."
+            }
           }
         }})
         
+        let moreRoots = 0;
+        rootspot.addEventListener("mouseover", function () {
+            if (stage === 3 && moreRoots < 3) {
+                moreRoots++;
+                let newRoot = document.createElement("div");
+                newRoot.className ="root";
+                rootspot.appendChild(newRoot);
+            }
+        })
 
         function drawTree(x, y, size) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -146,11 +161,12 @@ function growStep() {
             document.body.className = "stage4";
             growingDiv.style.backgroundColor = "#9dcaeb";
             growingDiv.style.width = "380px";
-            growingDiv.style.height = "380px";
+            growingDiv.style.height = "450px";
             scrollword.innerHTML = "Grow again?";
             //trigger canvas to be displayed via clickign word again 
             } else if (stage === 4 && scrollword.innerHTML == "Grow again?") {
-                stage = 5; document.body.removeChild(growingDiv);
+                stage = 5; 
+                document.body.removeChild(growingDiv);
                 document.body.className = "stage5";
                 canvas.className = "";
                 if (title) {
@@ -178,6 +194,9 @@ function growStep() {
                         if (title) {
                             title.innerHTML = "Change is Growth.";
                             title.style.fontSize = "50px";
+                        }
+                        if (player) {
+                            player.play();
                         }
                     if (!pulsestarted) {
                         pulsestarted = true;
@@ -213,7 +232,6 @@ function growStep() {
 
 
 
-
                 
 
 
@@ -221,6 +239,7 @@ function growStep() {
 
 
 //References 
+// Expansive Music for Inspirational Moments by ViraMiller. https://freesound.org/s/748210/. License: Attribution 4.0
 //W3Schools. (n.d.). js timers. https://www.w3schools.com/js/js_timers.asp. 
 //Modzilla Developer Network (n.d.). HTMLElements: drag events. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event.
 
