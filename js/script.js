@@ -12,14 +12,11 @@ let rootspot = document.getElementById("rootspot");
 
 let scrollword = document.getElementById("scrollword");
 
- let growClicks = 0; 
-    let stemHeight = 100; 
-
 const canvas = document.getElementById("treeart");
 const ctx = canvas.getContext("2d");
 let growntriggered = false; 
-//make tree leave this size priro to mosuemove 
-let treeLeave = 235;
+
+let currentLeave = 235;
 
 let radius = 15;
 let pulsestarted = false; 
@@ -27,13 +24,11 @@ let pulsestarted = false;
 let player = document.getElementById("player");
 
 
-
 function changeDivSize(size) {
     growingDiv.style.width = size;
     growingDiv.style.height = size; 
 }
 
-//seed cannot be dragged priro to content reveal 1
 function plantSeed() {
     if (stage !==1 || !seedUnlocked) return; 
     seedUnlocked = false;
@@ -74,7 +69,7 @@ function growStep() {
         function myDisplayer() {
         growthClock.innerHTML = secondsGrown;
         }
-    //seed unlock after clearing cloud 
+
     cloudImg.addEventListener("mouseover", function () {
         if (stage == 1 && !seedUnlocked) {
             cloudImg.className = "revealed";
@@ -125,7 +120,7 @@ function growStep() {
             }
         })
 
-        function drawTree(x, y, size) {
+        function drawTree(size) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             //sky 
             ctx.fillStyle = "#9dcaeb";
@@ -142,11 +137,9 @@ function growStep() {
             ctx.arc(500, 380, size, 0, Math.PI *2);
             ctx.fill();
         }
-        //click word t add root div + change div colour/size for the plant 
+
         scrollword.addEventListener("click", function () {
             if (stage == 3) {
-                growClicks++;
-                stemHeight = 20;
 
                 let plantstem = document.getElementById("plantstem");
                 if (plantstem) {
@@ -163,9 +156,6 @@ function growStep() {
             growingDiv.style.width = "380px";
             growingDiv.style.height = "450px";
 
-            if (title) {
-                title.innerHTML = "Growth takes different shapes.."
-            }
             scrollword.innerHTML = "Grow again?";
             //trigger canvas to be displayed via clickign word again 
             } else if (stage === 4 && scrollword.innerHTML == "Grow again?") {
@@ -175,45 +165,16 @@ function growStep() {
                 canvas.className = "";
                 if (title) {
                     title.innerHTML = "No matter the time, changing stages or interactions along the way..."
-                } drawTree (300, 140, treeLeave);
+                } drawTree (currentLeave);
                 canvas.style.display = "block";
             }
         })
 
-        //tree leave react to mouemove to trigger final stage 
-        let currentLeave = treeLeave;
-        canvas.addEventListener("mousemove", function (event) {
-            if (stage == 5) {
-                let rect = canvas.getBoundingClientRect();
-                let x = (event.clientX - rect.left) * (canvas.width / rect.width);
-                if (x > 250 && currentLeave < 300) {
-                    currentLeave = currentLeave + 2;
-                    if (currentLeave > 300) {
-                        currentLeave = 300;
-                    } }
-                    drawTree(x, 140, currentLeave);
-                    if (currentLeave >= 300 && !growntriggered) {
-                        growntriggered = true; 
-                        document.body.className = "stage5";
-                        if (title) {
-                            title.innerHTML = "Change is Growth.";
-                            title.style.fontSize = "50px";
-                        }
-                        if (player) {
-                            player.play();
-                        }
-                    if (!pulsestarted) {
-                        pulsestarted = true;
-                        requestAnimationFrame(animate);
-                    }
-                    }}
-                })
-            
-                //callign the cnavas aniamtion  
+            //make fruit + pulse aniamtion
         function animate(timestamp) {
             if (stage ==5 && growntriggered) {
-                drawTree(500, 140, currentLeave);
-                //anminate pulse so it 
+                drawTree(currentLeave);
+                //anminate pulse
                 radius = radius + Math.sin(timestamp * 0.05) * 2;
                 if (radius < 10) {
                     radius = 10;
@@ -232,15 +193,36 @@ function growStep() {
                 requestAnimationFrame(animate);
             }    }
 
+
+        //tree leave react to mouemove to trigger fruti, pulse animation, music
+        canvas.addEventListener("mousemove", function (event) {
+            if (stage == 5) {
+                let rect = canvas.getBoundingClientRect();
+                let x = (event.clientX - rect.left) * (canvas.width / rect.width);
+                if (x > 250 && currentLeave < 300) {
+                    currentLeave = currentLeave + 2;
+                    if (currentLeave > 300) {
+                        currentLeave = 300;
+                    } }
+                    drawTree(currentLeave);
+                    if (currentLeave >= 300 && !growntriggered) {
+                        growntriggered = true; 
+                        document.body.className = "stage5";
+                        if (title) {
+                            title.innerHTML = "Change is Growth.";
+                            title.style.fontSize = "50px";
+                        }
+                        if (player) {
+                            player.play();
+                        }
+                    if (!pulsestarted) {
+                        pulsestarted = true;
+                        requestAnimationFrame(animate);
+                    }
+                    }}
+                })
             
-
-
-
-                
-
-
-    
-
+       
 
 //References 
 // Expansive Music for Inspirational Moments by ViraMiller. https://freesound.org/s/748210/. License: Attribution 4.0 https://creativecommons.org/licenses/by/4.0/deed.en.
